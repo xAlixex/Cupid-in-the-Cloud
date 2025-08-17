@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crushes — Responsive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fffde7;
+      --bg2:#f3e5f5;
+      --ink:#43234f;
+      --accent:#d81b60;
+      --card:rgba(255,255,255,.9);
+      --shadow:0 8px 24px rgba(0,0,0,.12);
+      --radius:18px;
+      --space:clamp(14px, 1.8vw, 22px);
+      --container:clamp(280px, 92vw, 980px);
+    }
+    /* Base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Lora',serif;
+      color:var(--ink);
+      line-height:1.7;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    }
+    /* Motion preferences */
+    @media (prefers-reduced-motion: no-preference){
+      body{animation:fadeIn 1s ease both}
+      header h1{animation:float 6s ease-in-out infinite}
+    }
+    header{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter:saturate(1.2) blur(6px);
+      background:color-mix(in oklab, white 80%, transparent);
+      border-bottom:1px solid #ffffff66;
+    }
+    .wrap{max-width:var(--container);margin-inline:auto;padding:16px clamp(14px,4vw,28px)}
+    header h1{
+      margin:0;
+      font-family:'Great Vibes',cursive;
+      font-size:clamp(36px,6vw,56px);
+      color:var(--accent);
+      letter-spacing:.5px;
+      text-shadow:0 2px 0 #ffffff88;
+    }
+    main{padding-block:clamp(28px,4vw,48px)}
+    p.lede{font-size:clamp(16px,2.2vw,19px);margin-block:0 var(--space)}
+    h2{
+      font-family:'Great Vibes',cursive;
+      font-size:clamp(28px,5.2vw,42px);
+      color:var(--accent);
+      margin:40px 0 10px;
+    }
+    /* Cards & utilities */
+    .grid{display:grid;gap:var(--space)}
+    .tips{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .tip-box,.quote-card,.reflection-box,.letter-form{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:var(--space);
+    }
+    .quote-card{font-style:italic}
+    .quotes{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    details.exercise summary{
+      background:var(--accent);
+      color:#fff;
+      padding:12px 14px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      list-style:none;
+      outline:0;
+    }
+    details.exercise{overflow:hidden;border-radius:12px}
+    details.exercise > p{
+      margin:0;
+      padding:14px;
+      background:#ffffffd9;
+    }
+    /* Reflection */
+    .reflection-box textarea{
+      width:100%;min-height:140px;resize:vertical;
+      border-radius:12px;border:1px solid #ddd;
+      padding:12px;font-family:'Lora',serif;
+    }
+    /* Therapist cards */
+    .therapists{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:var(--space);
+    }
+    .therapist-card{
+      background:var(--card);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      padding:18px;
+      display:flex;flex-direction:column;gap:8px;
+    }
+    .therapist-card a{
+      align-self:flex-start;
+      text-decoration:none;
+      padding:10px 14px;border-radius:999px;
+      background:var(--accent);color:#fff;font-weight:600;
+    }
+    /* Form */
+    .letter-form form{display:grid;gap:12px}
+    .letter-form input,.letter-form textarea{
+      width:100%;padding:12px;border-radius:12px;border:1px solid #d8d8d8;font-family:'Lora',serif;
+    }
+    .letter-form button{
+      justify-self:start;
+      border:0;border-radius:999px;
+      padding:12px 18px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;
+    }
+    footer{
+      text-align:center;padding:18px;
+      background:color-mix(in oklab, white 85%, transparent);
+      color:black;
+      margin-top:40px;
+      font-size:14px;
+    }
+    /* Dark mode */
+    @media (prefers-color-scheme: dark){
+      :root{--ink:#f7eefe;--card:#1f1224cc;--shadow:0 8px 24px rgba(0,0,0,.4)}
+body{background:linear-gradient(135deg,#2a2030,#3b2742)}
+      header{border-bottom-color:#ffffff22}
+    }
+    /* Keyframes */
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Dreamy Crushes</h1>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="lede">Having a crush can be magical—your heart races, your mind drifts, and every moment feels like a fairytale. But crushes can also be confusing. Here’s how to enjoy the sweetness while staying grounded.</p>
+
+    <h2>♡ Tips for Handling Crushes</h2>
+    <section class="grid tips">
+      <div class="tip-box"><strong>Stay authentic:</strong> Don’t try to change yourself to impress someone. True charm is being yourself.</div>
+      <div class="tip-box"><strong>Keep perspective:</strong> Crushes are lovely, but don’t let them consume your self-worth.</div>
+      <div class="tip-box"><strong>Enjoy the feeling:</strong> Even if it doesn’t turn into love, the butterflies themselves are a gift.</div>
+    </section>
+
+    <h2>⁀➴ Inspiration</h2>
+    <section class="grid quotes">
+      <blockquote class="quote-card">“Crushes are the poetry of youth—fleeting but beautiful.”</blockquote>
+      <blockquote class="quote-card">“Sometimes a crush is simply your soul reminding you that you’re alive.”</blockquote>
+    </section>
+
+    <h2>🪼⋆.ೃ࿔*:･ Playful Exercises</h2>
+    <section class="grid" style="gap:14px">
+      <details class="exercise">
+        <summary>🎧 Crush Playlist</summary>
+        <p>Create a playlist of songs that remind you of them. Music can help you process feelings in a healthy way.</p>
+      </details>
+      <details class="exercise">
+        <summary>𓍼 Write a Fantasy</summary>
+        <p>Write a short “what if” story about your crush. Let imagination be a safe space, separate from reality.</p>
+      </details>
+    </section>
+
+    <h2>˚꩜｡ Reflection Journal</h2>
+    <div class="reflection-box">
+      <label for="crush-reflect" class="sr-only">Reflection</label>
+      <textarea id="crush-reflect" placeholder="What do I admire most about my crush? What do these feelings teach me about myself?"></textarea>
+    </div>
+
+    <h2>📋 Book a Session</h2>
+    <section class="therapists">
+      <article class="therapist-card">
+        <h3>Mr. Leo Hart</h3>
+        <p>Helps with crush anxiety & building confidence.</p>
+        <a href="home.html#booking">Book Session</a>
+      </article>
+      <article class="therapist-card">
+        <h3>Ms. Selene Ray</h3>
+        <p>Guides in transforming crushes into healthy self-love.</p>
+        <a href="home.html#booking">Book Session</a>
+      </article>
+    </section>
+
+    <section class="letter-form" aria-labelledby="anon-title">
+      <h3 id="anon-title">✉ Confess Anonymously</h3>
+      <form>
+        <input type="text" placeholder="Your Name (or leave blank)" aria-label="Your name" />
+        <input type="email" placeholder="Your Email" aria-label="Your email" required />
+        <textarea rows="6" placeholder="What would you like to say to your crush if you could?" aria-label="Your message"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>&copy; 2025 Cupid in the Cloud. All rights reserved.</footer>
+</body>
+</html>

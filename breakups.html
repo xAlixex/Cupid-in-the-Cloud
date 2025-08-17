@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Breakups</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fde2f7; --bg2:#e0f7fa;
+      --ink:#43234f; --accent:#c2185b;
+      --card:rgba(255,255,255,.9);
+      --shadow:0 8px 24px rgba(0,0,0,.12);
+      --radius:18px;
+      --space:clamp(14px, 1.8vw, 22px);
+      --container:clamp(280px, 92vw, 980px);
+    }
+    *{
+      box-sizing:border-box
+    }
+    body{
+      margin:0;font-family:'Lora',serif;color:var(--ink);line-height:1.7;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      overflow-x:hidden;
+    }
+    @media (prefers-reduced-motion:no-preference){
+      body{animation:fadeIn 1s ease both}
+      header h1{animation:float 6s ease-in-out infinite}
+      .floating-bg span{animation:floatAnim 22s linear infinite}
+    }
+    .floating-bg{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      overflow:hidden
+    }
+    .floating-bg span{
+      position:absolute;display:block;width:40px;height:40px;
+      background:rgba(255,255,255,.35);border-radius:50%;
+      left:var(--x,10%);top:100%;
+    }
+    .floating-bg span:nth-child(1){--x:15%;animation-duration:20s}
+    .floating-bg span:nth-child(2){--x:45%;animation-duration:25s}
+    .floating-bg span:nth-child(3){--x:75%;animation-duration:30s;width:30px;height:30px}
+    header{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter:saturate(1.2) blur(6px);
+      background:color-mix(in oklab, white 80%, transparent);
+      border-bottom:1px solid #ffffff66;
+    }
+    .wrap{
+      max-width:var(--container);
+      margin-inline:auto;
+      padding:16px clamp(14px,4vw,28px)
+    }
+    header h1{
+      margin:0;
+      font-family:'Great Vibes',cursive;
+      font-size:clamp(36px,6vw,56px);
+      color:var(--accent)
+    }
+    main{
+      padding-block:clamp(28px,4vw,48px)
+    }
+    p.lede{
+      font-size:clamp(16px,2.2vw,19px);
+      margin-block:0 var(--space)
+    }
+    h2{
+      font-family:'Great Vibes',cursive;font-size:clamp(28px,5.2vw,42px);
+      color:var(--accent);
+      margin:40px 0 10px
+    }
+    .grid{
+      display:grid;
+      gap:var(--space)
+    }
+    .tips{
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr))
+    }
+    .quotes{
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr))
+    }
+    .tip-box,.quote-card,.reflection-box,.letter-form{
+      background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--space)
+    }
+    .quote-card{font-style:italic}
+    details.exercise summary{
+      background:#ec407a;color:#fff;padding:12px 14px;border-radius:12px;cursor:pointer;font-weight:600;list-style:none;outline:0;
+    }
+    details.exercise{overflow:hidden;border-radius:12px}
+    details.exercise > p{margin:0;padding:14px;background:#ffffffd9}
+    .reflection-box textarea{
+      width:100%;min-height:140px;
+      resize:vertical;border-radius:12px;border:1px solid #ddd;
+      padding:12px;
+      font-family:'Lora',serif
+    }
+    .therapists{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:var(--space)
+    }
+    .therapist-card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:8px}
+    .therapist-card a{align-self:flex-start;text-decoration:none;padding:10px 14px;border-radius:999px;background:#ec407a;color:#fff;font-weight:600}
+    .letter-form form{display:grid;gap:12px}
+    .letter-form input,.letter-form textarea{
+      width:100%;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid #d8d8d8;
+      font-family:'Lora',serif
+    }
+    .letter-form button{
+      justify-self:start;
+      border:0;
+      border-radius:999px;
+      padding:12px 18px;
+      background:#ec407a;
+      color:#fff;
+      font-weight:700;cursor:pointer
+    }
+    footer{
+      text-align:center;
+      padding:18px;
+      background:color-mix(in oklab, white 85%, transparent);
+      color:black;
+      margin-top:40px;
+      font-size:14px
+    }
+    @media (prefers-color-scheme: dark){
+      :root{--ink:#f7eefe;--card:#1f1224cc;--shadow:0 8px 24px rgba(0,0,0,.4)}
+      body{background:linear-gradient(135deg,#2a2030,#21424a)}
+      header{border-bottom-color:#ffffff22}
+    }
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    @keyframes floatAnim{0%{top:100%}100%{top:-10%}}
+  </style>
+</head>
+<body>
+  <div class="floating-bg"><span></span><span></span><span></span></div>
+  <header><div class="wrap"><h1>Healing After Breakups</h1></div></header>
+
+  <main class="wrap">
+    <p class="lede">Breakups can feel like the world is collapsing, but they are also opportunities for deep healing and rediscovery. Pain fades with time, self-love, and support. Here are some gentle ways to walk this path:</p>
+
+    <h2>♡ Tips for Moving Forward</h2>
+    <section class="grid tips">
+      <div class="tip-box"><strong>Feel your feelings:</strong> Suppressing pain prolongs it. Cry, write, or talk—it’s part of healing.</div>
+      <div class="tip-box"><strong>Release blame:</strong> Forgive yourself and the other person. Growth comes from letting go.</div>
+      <div class="tip-box"><strong>Focus on self-care:</strong> Nourish your body, mind, and soul with rest, hobbies, and healthy habits.</div>
+    </section>
+
+    <h2>⁀➴ Inspiration</h2>
+    <section class="grid quotes">
+      <blockquote class="quote-card">“Every ending is also a beginning, we just don’t know it at the time.”</blockquote>
+      <blockquote class="quote-card">“Sometimes good things fall apart so better things can fall together.”</blockquote>
+    </section>
+
+    <h2>🪼⋆.ೃ࿔*:･ Healing Exercises</h2>
+    <section class="grid" style="gap:14px">
+      <details class="exercise"><summary>✎ Write a Goodbye Letter</summary><p>Write everything you wish to say to your ex. You don’t have to send it—burn or keep it as closure.</p></details>
+      <details class="exercise"><summary>✎ Self-Love List</summary><p>List 10 things you love about yourself. Read them daily to rebuild self-worth.</p></details>
+    </section>
+
+    <h2>˚꩜｡ Reflection Journal</h2>
+    <div class="reflection-box">
+      <label for="breakup-reflect" class="sr-only">Reflection</label>
+      <textarea id="breakup-reflect" placeholder="What lesson did this breakup teach me?"></textarea>
+    </div>
+
+    <h2>📋 Book a Session</h2>
+    <section class="therapists">
+      <article class="therapist-card"><h3>Dr. Aurora Lane</h3><p>Specialist in grief & emotional healing.</p><a href="#home.html#booking">Book Session</a></article>
+      <article class="therapist-card"><h3>Mr. Leo Hart</h3><p>Guides people through post-breakup growth.</p><a href="#home.html#booking">Book Session</a></article>
+    </section>
+
+    <section class="letter-form" aria-labelledby="share-title">
+      <h3 id="share-title">✉ Share Your Heart</h3>
+      <form>
+        <input type="text" placeholder="Your Name" aria-label="Your name" />
+        <input type="email" placeholder="Your Email" aria-label="Your email" required />
+        <textarea rows="6" placeholder="What are you struggling with after the breakup?" aria-label="Your message"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+  <footer>&copy; 2025 Cupid in the Cloud. All rights reserved.</footer>
+</body>
+</html>

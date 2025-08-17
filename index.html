@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cupid in the Cloud</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom right, #f3b1fd, #e4edf0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Lora', serif;
+      overflow: hidden;
+    }
+.top-right-link {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 14px;
+  font-family: 'Lora', serif;
+  color: #4b2e5d;
+  z-index: 10;
+}
+
+.top-right-link a {
+  color: #4b2e5d;
+  text-decoration: underline;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.top-right-link a:hover {
+  color: #000;
+}
+
+    #c7 {
+      width: 480px;
+      height: 480px;
+      background: rgba(217, 158, 243, 0.6);
+      border-radius: 50%;
+      box-shadow:
+        180px 0 rgba(217, 158, 243, 0.6),
+        -180px 0 rgba(217, 158, 243, 0.6),
+        -100px -100px rgba(217, 158, 243, 0.6),
+        100px -100px rgba(217, 158, 243, 0.6),
+        0 0 80px rgba(217, 158, 243, 0.4);
+      animation: float 5s ease-in-out infinite, fadeinout 3s ease-in-out infinite;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 42px;
+      color: #4b2e5d;
+      text-shadow: 1px 1px 8px rgba(255, 255, 255, 0.5);
+      margin: 0 0 15px 0;
+    }
+
+    .typing-text {
+      font-size: 16px;
+      color: #333;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid #333;
+      width: 0;
+      animation: typing 5s steps(58) forwards, blink 0.75s step-end infinite;
+      margin-bottom: 30px;
+    }
+
+    .join-btn {
+      background-color: #ffffffb6;
+      color: #4b2e5d;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: 'Lora', serif;
+      transition: 0.4s ease, transform 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .join-btn:hover {
+      background-color: #fff;
+      transform: translateY(-3px);
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 58ch; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(30px); }
+    }
+
+    @keyframes fadeinout {
+      0%,100% { opacity: 0.6; }
+      50% { opacity: 0.5; }
+    }
+  
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+          body {
+            flex-direction: column;
+            padding: 10px;
+            height: auto;
+            overflow-y: auto;
+          }
+          #c7, .form-container, main, .letter-form, .tip-box, .reflection-box {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box;
+            margin: 10px 0;
+          }
+          h1 {
+            font-size: 28px !important;
+          }
+          .typing-text {
+            font-size: 14px !important;
+            white-space: normal !important;
+            border: none !important;
+            animation: none !important;
+            width: 100% !important;
+          }
+          .join-btn, .submit-btn, .letter-form button {
+            width: 100% !important;
+          }
+          header h1 {
+            font-size: 32px !important;
+          }
+          h2 {
+            font-size: 24px !important;
+          }
+          .therapist-card {
+            width: 90% !important;
+            display: block !important;
+            margin: 15px auto !important;
+          }
+        }
+        
+</style>
+</head>
+
+<body>
+    <div class="top-right-link">
+  Already have an account? <a href="home.html">Login</a>
+</div>
+
+  <div id="c7">
+    <h1>Cupid in the Cloud</h1>
+    <div class="typing-text">Healing, growing, & upgrading your love starts right here</div>
+    <a href="profile.html">
+      <button class="join-btn">Join Us</button>
+    </a>
+  </div>
+</body>
+</html>

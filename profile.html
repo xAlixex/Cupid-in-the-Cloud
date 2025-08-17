@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Lora', serif;
+      background: linear-gradient(to bottom right, #f3e5f5, #e1f5fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      animation: fadeIn 2s ease;
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 500px;
+      animation: slideUp 1.5s ease;
+    }
+
+    .form-container h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px;
+      text-align: center;
+      color: #6a1b9a;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 5px rgba(106, 27, 154, 0.2);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 14px;
+      background-color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #ba68c8;
+      box-shadow: 0 0 5px rgba(186, 104, 200, 0.5);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .submit-btn {
+      background: #ba68c8;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.3s ease;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      background: #9c27b0;
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      0% { transform: translateY(60px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+          body {
+            flex-direction: column;
+            padding: 10px;
+            height: auto;
+            overflow-y: auto;
+          }
+          #c7, .form-container, main, .letter-form, .tip-box, .reflection-box {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box;
+            margin: 10px 0;
+          }
+          h1 {
+            font-size: 28px !important;
+          }
+          .typing-text {
+            font-size: 14px !important;
+            white-space: normal !important;
+            border: none !important;
+            animation: none !important;
+            width: 100% !important;
+          }
+          .join-btn, .submit-btn, .letter-form button {
+            width: 100% !important;
+          }
+          header h1 {
+            font-size: 32px !important;
+          }
+          h2 {
+            font-size: 24px !important;
+          }
+          .therapist-card {
+            width: 90% !important;
+            display: block !important;
+            margin: 15px auto !important;
+          }
+        }
+        
+</style>
+</head>
+
+<body>
+  <div class="form-container">
+    <h1>Create Your Profile</h1>
+    <form action="home.html" method="">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="age">Your Age</label>
+        <input type="number" id="age" name="age" min="13" required />
+      </div>
+
+      <div class="form-group">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender" required>
+          <option value="">Choose...</option>
+          <option>Female</option>
+          <option>Male</option>
+          <option>Non-binary</option>
+          <option>Prefer not to say</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="nationality">Nationality</label>
+        <input type="text" id="nationality" name="nationality" required />
+      </div>
+
+      <div class="form-group">
+        <label for="zodiac">Zodiac Sign</label>
+        <select id="zodiac" name="zodiac">
+          <option value="">Choose...</option>
+          <option>Aries</option><option>Taurus</option><option>Gemini</option>
+          <option>Cancer</option><option>Leo</option><option>Virgo</option>
+          <option>Libra</option><option>Scorpio</option><option>Sagittarius</option>
+          <option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="reason">Why do you think you need therapy for this relationship?</label>
+        <textarea id="reason" name="reason" placeholder="Write freely..."></textarea>
+      </div>
+      <a href="home.html">
+      <button type="submit" class="submit-btn">Submit</button>
+      </a>
+    </form>
+  </div>
+</body>
+</html>

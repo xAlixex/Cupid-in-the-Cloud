@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relationships - Cupid in the Cloud</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Lora', serif;
+      background: linear-gradient(to bottom right, #f7d7ff, #e1f5fe);
+      color: #4b2e5d;
+      line-height: 1.7;
+      overflow-x: hidden;
+      animation: fadeIn 1.5s ease;
+    }
+
+    /* Floating hearts/clouds background */
+    .floating-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .floating-bg span {
+      position: absolute;
+      display: block;
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 50%;
+      animation: floatAnim 20s linear infinite;
+    }
+    .floating-bg span:nth-child(1) { left: 10%; animation-duration: 18s; width: 50px; height: 50px;}
+    .floating-bg span:nth-child(2) { left: 40%; animation-duration: 22s;}
+    .floating-bg span:nth-child(3) { left: 70%; animation-duration: 25s; width: 30px; height: 30px;}
+    .floating-bg span:nth-child(4) { left: 85%; animation-duration: 28s;}
+
+    @keyframes floatAnim {
+      0% { top: 100%; transform: translateX(0) rotate(0deg);}
+      100% { top: -10%; transform: translateX(50px) rotate(360deg);}
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(6px);
+    }
+
+    header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 52px;
+      margin: 0;
+      color: #6a1b9a;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    main {
+      padding: 50px 20px;
+      max-width: 950px;
+      margin: auto;
+    }
+
+    h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: #6a1b9a;
+      margin-top: 50px;
+    }
+
+    .tip-box {
+      background: rgba(255,255,255,0.85);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      animation: slideUp 1s ease;
+    }
+
+    /* Quotes */
+    .quotes {
+      margin: 40px 0;
+      text-align: center;
+    }
+    .quote-card {
+      background: rgba(255,255,255,0.85);
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 700px;
+      font-style: italic;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      animation: fadeIn 1.5s ease;
+    }
+
+    /* Exercises (accordion style) */
+    .exercise {
+      margin: 20px 0;
+      text-align: left;
+    }
+    .exercise summary {
+      background: #ba68c8;
+      color: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .exercise p {
+      background: rgba(255,255,255,0.85);
+      padding: 15px;
+      margin: 0;
+      border-radius: 0 0 10px 10px;
+    }
+
+    /* Reflection journal */
+    .reflection-box {
+      margin: 40px 0;
+      background: rgba(255,255,255,0.85);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+    .reflection-box textarea {
+      width: 100%;
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      min-height: 100px;
+    }
+
+    /* Therapist cards */
+    .therapists {
+      margin-top: 60px;
+      text-align: center;
+    }
+    .therapist-card {
+      background: rgba(255,255,255,0.9);
+      display: inline-block;
+      padding: 20px;
+      margin: 10px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      width: 250px;
+      transition: transform 0.3s ease;
+      animation: fadeIn 1.2s ease;
+    }
+    .therapist-card:hover { transform: translateY(-6px);}
+    .therapist-card a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      background: #ba68c8;
+      color: white;
+      text-decoration: none;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    /* Letter form */
+    .letter-form {
+      background: rgba(255,255,255,0.85);
+      border-radius: 20px;
+      padding: 30px;
+      margin-top: 60px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      animation: fadeIn 1.5s ease;
+    }
+    .letter-form h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #6a1b9a;
+    }
+    .letter-form input, .letter-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-family: 'Lora', serif;
+      font-size: 15px;
+    }
+    .letter-form button {
+      background: #ba68c8;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s ease;
+    }
+    .letter-form button:hover {
+      background: #9c27b0;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      background: rgba(255,255,255,0.8);
+      margin-top: 60px;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+  
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+          body {
+            flex-direction: column;
+            padding: 10px;
+            height: auto;
+            overflow-y: auto;
+          }
+          #c7, .form-container, main, .letter-form, .tip-box, .reflection-box {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box;
+            margin: 10px 0;
+          }
+          h1 {
+            font-size: 28px !important;
+          }
+          .typing-text {
+            font-size: 14px !important;
+            white-space: normal !important;
+            border: none !important;
+            animation: none !important;
+            width: 100% !important;
+          }
+          .join-btn, .submit-btn, .letter-form button {
+            width: 100% !important;
+          }
+          header h1 {
+            font-size: 32px !important;
+          }
+          h2 {
+            font-size: 24px !important;
+          }
+          .therapist-card {
+            width: 90% !important;
+            display: block !important;
+            margin: 15px auto !important;
+          }
+        }
+        
+</style>
+</head>
+<body>
+  <!-- Floating Background -->
+  <div class="floating-bg">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <header>
+    <h1>Healthy Relationships</h1>
+  </header>
+
+  <main>
+    <p>Love is a journey of growth and connection. Healthy relationships are not about perfection, but about choosing to show up, communicate, and care for one another every day. Here are some gentle reminders to help you nurture your bond.</p>
+
+    <h2>♡ Tips for Building Strong Bonds</h2>
+    <div class="tip-box"><strong>Communicate openly:</strong> Speak honestly, but always with kindness. Listening is just as powerful as speaking.</div>
+    <div class="tip-box"><strong>Balance independence:</strong> Encourage each other’s personal growth, while cherishing togetherness.</div>
+    <div class="tip-box"><strong>Practice patience:</strong> Love grows stronger when watered with understanding and forgiveness.</div>
+    <div class="tip-box"><strong>Celebrate daily joys:</strong> Gratitude for small things makes the relationship bloom beautifully.</div>
+
+    <!-- Inspirational Quotes -->
+    <h2>⁀➴ Inspiration for the Heart</h2>
+    <div class="quotes">
+      <div class="quote-card">“A healthy relationship doesn’t mean a perfect one, but a safe place where love keeps growing.”</div>
+      <div class="quote-card">“Love is not about possession, it’s about appreciation.”</div>
+      <div class="quote-card">“In the right relationship, your soul feels at peace.”</div>
+    </div>
+
+    <!-- Exercises -->
+    <h2>🪼⋆.ೃ࿔*:･ Try These Exercises Together</h2>
+    <details class="exercise">
+      <summary>✉ Gratitude Letters</summary>
+      <p>Write a short note to your partner about something you appreciated this week. Exchange and read them aloud.</p>
+    </details>
+    <details class="exercise">
+      <summary>(づ> v <)づ♡ Silent Hug</summary>
+      <p>Hold each other for 2 minutes without speaking. Notice how your body relaxes and your heart syncs.</p>
+    </details>
+    <details class="exercise">
+      <summary>𓍼 ོ☁︎ Dream Together</summary>
+      <p>Spend 10 minutes talking about a future you imagine together. It could be as small as tomorrow’s breakfast or as big as your dream home.</p>
+    </details>
+
+    <!-- Reflection Journal -->
+    <h2>˚꩜｡ Reflection Journal</h2>
+    <div class="reflection-box">
+      <p>Take a few moments to write down your feelings. This is just for you:</p>
+      <textarea placeholder="What does love mean to me? What am I grateful for in my relationship?"></textarea>
+    </div>
+
+    <!-- Therapist Booking -->
+    <div class="therapists">
+      <h2>📋 Book a Session with Our Therapists</h2>
+      <div class="therapist-card">
+        <h3>Dr. Aurora Lane</h3>
+        <p>Specialist in trust & emotional connection.</p>
+        <a href="home.html#booking">Book Session</a>
+      </div>
+      <div class="therapist-card">
+        <h3>Mr. Leo Hart</h3>
+        <p>Helps couples heal & resolve conflicts.</p>
+        <a href="home.html#booking">Book Session</a>
+      </div>
+      <div class="therapist-card">
+        <h3>Ms. Selene Ray</h3>
+        <p>Guides individuals in building healthy boundaries.</p>
+        <a href="home.html#booking">Book Session</a>
+      </div>
+    </div>
+
+    <!-- Letter Form -->
+    <div class="letter-form">
+      <h3>✉ Write Your Heart</h3>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="6" placeholder="What struggles are you facing in your relationship?"></textarea>
+        <button type="submit">Send Letter</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Cupid in the Cloud. All rights reserved.
+  </footer>
+</body>
+</html>
